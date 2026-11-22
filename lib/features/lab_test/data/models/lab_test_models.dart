@@ -3,6 +3,7 @@ import 'package:json_annotation/json_annotation.dart';
 // Shared pagination metadata (PaginationMeta).
 import '../../../financial/data/models/common_models.dart';
 
+import '../../../../core/utils/json_parsers.dart';
 import '../../../../core/utils/optional.dart';
 
 part 'lab_test_models.g.dart';
@@ -110,7 +111,7 @@ class ExtractedLabTest {
 @JsonSerializable()
 class ExtractedCategory {
   final String name;
-  @JsonKey(name: 'sort_order')
+  @JsonKey(name: 'sort_order', fromJson: jsonToInt)
   final int? sortOrder;
   final List<ExtractedParameter>? parameters;
 
@@ -125,14 +126,17 @@ class ExtractedCategory {
 @JsonSerializable()
 class ExtractedParameter {
   final String name;
+  @JsonKey(fromJson: jsonToString)
   final String? value;
+  @JsonKey(fromJson: jsonToString)
   final String? unit;
-  @JsonKey(name: 'ref_min')
+  @JsonKey(name: 'ref_min', fromJson: jsonToString)
   final String? refMin;
-  @JsonKey(name: 'ref_max')
+  @JsonKey(name: 'ref_max', fromJson: jsonToString)
   final String? refMax;
+  @JsonKey(fromJson: jsonToString)
   final String? flag;
-  @JsonKey(name: 'sort_order')
+  @JsonKey(name: 'sort_order', fromJson: jsonToInt)
   final int? sortOrder;
 
   const ExtractedParameter({
@@ -177,13 +181,15 @@ class LabTestDetailParameter {
   final String categoryId;
   final String name;
   final String value;
+  @JsonKey(fromJson: jsonToString)
   final String? unit;
-  @JsonKey(name: 'ref_min')
+  @JsonKey(name: 'ref_min', fromJson: jsonToString)
   final String? refMin;
-  @JsonKey(name: 'ref_max')
+  @JsonKey(name: 'ref_max', fromJson: jsonToString)
   final String? refMax;
+  @JsonKey(fromJson: jsonToString)
   final String? flag;
-  @JsonKey(name: 'sort_order')
+  @JsonKey(name: 'sort_order', fromJson: jsonToInt)
   final int? sortOrder;
 
   const LabTestDetailParameter({
@@ -208,7 +214,7 @@ class LabTestDetailParameter {
 class LabTestDetailCategory {
   final String id;
   final String name;
-  @JsonKey(name: 'sort_order')
+  @JsonKey(name: 'sort_order', fromJson: jsonToInt)
   final int? sortOrder;
   final List<LabTestDetailParameter> parameters;
 
@@ -417,11 +423,13 @@ class DeleteLabTestCategoryResponse {
 class HealthKeyMarker {
   final String? code;
   final String? name;
+  @JsonKey(fromJson: jsonToString)
   final String? value;
+  @JsonKey(fromJson: jsonToString)
   final String? unit;
-  @JsonKey(name: 'ref_min')
+  @JsonKey(name: 'ref_min', fromJson: jsonToString)
   final String? refMin;
-  @JsonKey(name: 'ref_max')
+  @JsonKey(name: 'ref_max', fromJson: jsonToString)
   final String? refMax;
   final String? status;
   @JsonKey(name: 'last_test_date')
@@ -487,11 +495,13 @@ class LabOverviewParameter {
   @JsonKey(name: 'analyte_id')
   final String? analyteId;
   final String? name;
+  @JsonKey(fromJson: jsonToString)
   final String? unit;
+  @JsonKey(fromJson: jsonToString)
   final String? value;
-  @JsonKey(name: 'ref_min')
+  @JsonKey(name: 'ref_min', fromJson: jsonToString)
   final String? refMin;
-  @JsonKey(name: 'ref_max')
+  @JsonKey(name: 'ref_max', fromJson: jsonToString)
   final String? refMax;
   final String? status;
   @JsonKey(name: 'last_test_date')
@@ -644,8 +654,9 @@ class SeriesRequest {
 @JsonSerializable()
 class LabSeriesPoint {
   final String? date;
+  @JsonKey(fromJson: jsonToNum)
   final num? value;
-  @JsonKey(name: 'value_canonical')
+  @JsonKey(name: 'value_canonical', fromJson: jsonToNum)
   final num? valueCanonical;
   @JsonKey(name: 'raw_value')
   final String? rawValue;

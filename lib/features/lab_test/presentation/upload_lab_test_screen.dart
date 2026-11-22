@@ -978,7 +978,10 @@ class _ErrorStateView extends StatelessWidget {
             const Icon(Icons.error_outline, size: 56, color: AppTheme.error),
             const SizedBox(height: AppConstants.paddingMedium),
             Text(
-              state.errorMessage ?? l10n.networkError,
+              state.errorMessage ??
+                  (state.errorStage == LabTestErrorStage.analysis
+                      ? l10n.analysisFailedMessage
+                      : l10n.networkError),
               textAlign: TextAlign.center,
               style: TextStyle(color: context.textSecondaryColor),
             ),

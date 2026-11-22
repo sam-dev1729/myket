@@ -311,7 +311,8 @@ class LabTestController extends Notifier<LabTestProcessState> {
       state = state.copyWith(
         status: LabTestProcessStatus.error,
         errorStage: LabTestErrorStage.analysis,
-        errorMessage: e.toString(),
+        // Parsing errors are technical; the UI shows a friendly message.
+        errorMessage: (e is TypeError || e is FormatException) ? null : e.toString(),
       );
     }
   }

@@ -95,7 +95,7 @@ Map<String, dynamic> _$ExtractedLabTestToJson(ExtractedLabTest instance) =>
 ExtractedCategory _$ExtractedCategoryFromJson(Map<String, dynamic> json) =>
     ExtractedCategory(
       name: json['name'] as String,
-      sortOrder: (json['sort_order'] as num?)?.toInt(),
+      sortOrder: jsonToInt(json['sort_order']),
       parameters: (json['parameters'] as List<dynamic>?)
           ?.map((e) => ExtractedParameter.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -111,12 +111,12 @@ Map<String, dynamic> _$ExtractedCategoryToJson(ExtractedCategory instance) =>
 ExtractedParameter _$ExtractedParameterFromJson(Map<String, dynamic> json) =>
     ExtractedParameter(
       name: json['name'] as String,
-      value: json['value'] as String?,
-      unit: json['unit'] as String?,
-      refMin: json['ref_min'] as String?,
-      refMax: json['ref_max'] as String?,
-      flag: json['flag'] as String?,
-      sortOrder: (json['sort_order'] as num?)?.toInt(),
+      value: jsonToString(json['value']),
+      unit: jsonToString(json['unit']),
+      refMin: jsonToString(json['ref_min']),
+      refMax: jsonToString(json['ref_max']),
+      flag: jsonToString(json['flag']),
+      sortOrder: jsonToInt(json['sort_order']),
     );
 
 Map<String, dynamic> _$ExtractedParameterToJson(ExtractedParameter instance) =>
@@ -151,11 +151,11 @@ LabTestDetailParameter _$LabTestDetailParameterFromJson(
   categoryId: json['category_id'] as String,
   name: json['name'] as String,
   value: json['value'] as String,
-  unit: json['unit'] as String?,
-  refMin: json['ref_min'] as String?,
-  refMax: json['ref_max'] as String?,
-  flag: json['flag'] as String?,
-  sortOrder: (json['sort_order'] as num?)?.toInt(),
+  unit: jsonToString(json['unit']),
+  refMin: jsonToString(json['ref_min']),
+  refMax: jsonToString(json['ref_max']),
+  flag: jsonToString(json['flag']),
+  sortOrder: jsonToInt(json['sort_order']),
 );
 
 Map<String, dynamic> _$LabTestDetailParameterToJson(
@@ -177,7 +177,7 @@ LabTestDetailCategory _$LabTestDetailCategoryFromJson(
 ) => LabTestDetailCategory(
   id: json['id'] as String,
   name: json['name'] as String,
-  sortOrder: (json['sort_order'] as num?)?.toInt(),
+  sortOrder: jsonToInt(json['sort_order']),
   parameters: (json['parameters'] as List<dynamic>)
       .map((e) => LabTestDetailParameter.fromJson(e as Map<String, dynamic>))
       .toList(),
@@ -294,10 +294,10 @@ HealthKeyMarker _$HealthKeyMarkerFromJson(Map<String, dynamic> json) =>
     HealthKeyMarker(
       code: json['code'] as String?,
       name: json['name'] as String?,
-      value: json['value'] as String?,
-      unit: json['unit'] as String?,
-      refMin: json['ref_min'] as String?,
-      refMax: json['ref_max'] as String?,
+      value: jsonToString(json['value']),
+      unit: jsonToString(json['unit']),
+      refMin: jsonToString(json['ref_min']),
+      refMax: jsonToString(json['ref_max']),
       status: json['status'] as String?,
       lastTestDate: json['last_test_date'] as String?,
     );
@@ -356,10 +356,10 @@ LabOverviewParameter _$LabOverviewParameterFromJson(
 ) => LabOverviewParameter(
   analyteId: json['analyte_id'] as String?,
   name: json['name'] as String?,
-  unit: json['unit'] as String?,
-  value: json['value'] as String?,
-  refMin: json['ref_min'] as String?,
-  refMax: json['ref_max'] as String?,
+  unit: jsonToString(json['unit']),
+  value: jsonToString(json['value']),
+  refMin: jsonToString(json['ref_min']),
+  refMax: jsonToString(json['ref_max']),
   status: json['status'] as String?,
   lastTestDate: json['last_test_date'] as String?,
   labName: json['lab_name'] as String?,
@@ -489,8 +489,8 @@ Map<String, dynamic> _$SeriesRequestToJson(SeriesRequest instance) =>
 LabSeriesPoint _$LabSeriesPointFromJson(Map<String, dynamic> json) =>
     LabSeriesPoint(
       date: json['date'] as String?,
-      value: json['value'] as num?,
-      valueCanonical: json['value_canonical'] as num?,
+      value: jsonToNum(json['value']),
+      valueCanonical: jsonToNum(json['value_canonical']),
       rawValue: json['raw_value'] as String?,
     );
 

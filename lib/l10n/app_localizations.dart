@@ -2818,6 +2818,12 @@ abstract class AppLocalizations {
   /// **'فایل شما آپلود شده است؛ فقط تحلیل دوباره انجام می‌شود.'**
   String get analysisRetryHint;
 
+  /// No description provided for @analysisFailedMessage.
+  ///
+  /// In fa, this message translates to:
+  /// **'خطا در تحلیل داده‌های آزمایش. لطفاً دوباره تلاش کنید.'**
+  String get analysisFailedMessage;
+
   /// No description provided for @resumeUploadButton.
   ///
   /// In fa, this message translates to:

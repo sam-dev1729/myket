@@ -583,6 +583,7 @@
   },
   "filePickFailed": "انتخاب فایل انجام نشد.",
   "analysisRetryHint": "فایل شما آپلود شده است؛ فقط تحلیل دوباره انجام می‌شود.",
+  "analysisFailedMessage": "خطا در تحلیل داده‌های آزمایش. لطفاً دوباره تلاش کنید.",
   "resumeUploadButton": "ادامه آپلود",
   "resumeUploadHint": "ادامه آپلود قبلی از {percent}٪",
   "@resumeUploadHint": {

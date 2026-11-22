@@ -9,6 +9,7 @@ import '../../../core/widgets/trailing_arrow.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/models/lab_test_models.dart';
 import 'health_overview_provider.dart';
+import 'lab_test_detail_controller.dart';
 import 'lab_test_list_controller.dart';
 import 'utils/health_status.dart';
 import 'utils/lab_date_format.dart';
@@ -30,6 +31,11 @@ class HealthReportScreen extends ConsumerWidget {
     final overviewAsync = ref.watch(healthOverviewProvider);
     final testsAsync = ref.watch(labTestListControllerProvider);
     final tests = testsAsync.value ?? const <LabTestHeader>[];
+
+    final latestTestId = tests.isNotEmpty ? tests.first.id : null;
+    final latestDetailAsync =
+        latestTestId == null ? null : ref.watch(labTestDetailProvider(latestTestId));
+    final latestDetail = latestDetailAsync?.value;
 
     final reportDate = tests.isNotEmpty
         ? formatLabTestDate(context, tests.first.testDate, fallback: l10n.noData)
@@ -57,13 +63,16 @@ class HealthReportScreen extends ConsumerWidget {
           data: (overview) {
             final statusLabel = healthStatusLabel(overview.overallStatus, l10n);
             final statusColor = healthStatusColor(context, overview.overallStatus);
+            final reportMarkers = overview.keyMarkers.isNotEmpty
+                ? overview.keyMarkers
+                : _markersFromDetail(latestDetail);
             final reportText = ReportExporter.buildHealthReportText(
               l10n: l10n,
               overview: overview,
               statusLabel: statusLabel,
               reportDate: reportDate,
               analyzedTests: tests.length,
-              markers: overview.keyMarkers,
+              markers: reportMarkers,
             );
 
             return Column(
@@ -72,6 +81,9 @@ class HealthReportScreen extends ConsumerWidget {
                   child: RefreshIndicator(
                     onRefresh: () async {
                       ref.invalidate(healthOverviewProvider);
+                      if (latestTestId != null) {
+                        ref.invalidate(labTestDetailProvider(latestTestId));
+                      }
                       await ref.read(healthOverviewProvider.future);
                     },
                     child: ListView(
@@ -100,10 +112,10 @@ class HealthReportScreen extends ConsumerWidget {
                           ),
                         ),
                         const SizedBox(height: AppConstants.paddingSmall),
-                        _ImportantParametersHint(text: l10n.importantParametersHint),
-                        const SizedBox(height: AppConstants.paddingSmall),
-                        _ImportantParametersTable(
+                        _ImportantParametersSection(
                           markers: overview.keyMarkers,
+                          detail: latestDetail,
+                          isLoading: latestDetailAsync?.isLoading ?? false,
                           l10n: l10n,
                         ),
                         const SizedBox(height: AppConstants.paddingLarge),
@@ -273,6 +285,212 @@ class _ImportantParametersHint extends StatelessWidget {
       ],
     );
   }
+}
+
+/// Section that shows the latest test's full parameter list (or the AI key
+/// markers when no saved test details are available yet).
+class _ImportantParametersSection extends StatelessWidget {
+  const _ImportantParametersSection({
+    required this.markers,
+    required this.detail,
+    required this.isLoading,
+    required this.l10n,
+  });
+
+  final List<HealthKeyMarker> markers;
+  final LabTestDetail? detail;
+  final bool isLoading;
+  final AppLocalizations l10n;
+
+  bool get _hasDetailParameters {
+    final value = detail;
+    if (value == null) return false;
+    return value.categories.any((category) => category.parameters.isNotEmpty);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_hasDetailParameters) {
+      return _LabTestParametersTable(detail: detail!, l10n: l10n);
+    }
+
+    if (markers.isNotEmpty) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _ImportantParametersHint(text: l10n.importantParametersHint),
+          const SizedBox(height: AppConstants.paddingSmall),
+          _ImportantParametersTable(markers: markers, l10n: l10n),
+        ],
+      );
+    }
+
+    if (isLoading) {
+      return const Padding(
+        padding: EdgeInsets.all(AppConstants.paddingLarge),
+        child: Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    return _ImportantParametersTable(markers: const [], l10n: l10n);
+  }
+}
+
+/// Table showing every parameter of the latest saved test, grouped by category.
+class _LabTestParametersTable extends StatelessWidget {
+  const _LabTestParametersTable({required this.detail, required this.l10n});
+
+  final LabTestDetail detail;
+  final AppLocalizations l10n;
+
+  @override
+  Widget build(BuildContext context) {
+    final categories = detail.categories
+        .where((category) => category.parameters.isNotEmpty)
+        .toList(growable: false);
+
+    return Container(
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: context.surfaceColor,
+        borderRadius: BorderRadius.circular(AppConstants.borderRadius),
+        border: Border.all(color: context.appDividerColor),
+      ),
+      child: Column(
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+            color: context.surfaceVariantColor,
+            child: Row(
+              children: [
+                Expanded(
+                  flex: 3,
+                  child: Text(l10n.parameterNameLabel, style: _headerStyle(context)),
+                ),
+                Expanded(
+                  flex: 2,
+                  child: Text(
+                    l10n.parameterValueLabel,
+                    textAlign: TextAlign.center,
+                    style: _headerStyle(context),
+                  ),
+                ),
+                Expanded(
+                  flex: 2,
+                  child: Text(
+                    l10n.parameterUnitLabel,
+                    textAlign: TextAlign.center,
+                    style: _headerStyle(context),
+                  ),
+                ),
+                Expanded(
+                  flex: 3,
+                  child: Text(
+                    l10n.normalRangeLabel,
+                    textAlign: TextAlign.center,
+                    style: _headerStyle(context),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          for (final category in categories) ...[
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+              color: context.surfaceVariantColor.withValues(alpha: 0.5),
+              child: Text(
+                category.name,
+                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+              ),
+            ),
+            for (final parameter in category.parameters)
+              _LabParameterRow(parameter: parameter),
+          ],
+        ],
+      ),
+    );
+  }
+
+  TextStyle _headerStyle(BuildContext context) {
+    return TextStyle(fontSize: 12, fontWeight: FontWeight.bold, color: context.textSecondaryColor);
+  }
+}
+
+/// One parameter row in [_LabTestParametersTable].
+class _LabParameterRow extends StatelessWidget {
+  const _LabParameterRow({required this.parameter});
+
+  final LabTestDetailParameter parameter;
+
+  @override
+  Widget build(BuildContext context) {
+    final range = (parameter.refMin != null || parameter.refMax != null)
+        ? '${parameter.refMin ?? '-'} - ${parameter.refMax ?? '-'}'
+        : '-';
+
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: context.appDividerColor, width: 0.5)),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            flex: 3,
+            child: Text(parameter.name, style: const TextStyle(fontSize: 13)),
+          ),
+          Expanded(
+            flex: 2,
+            child: Text(
+              parameter.value,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.bold,
+                color: parameter.flag == 'H'
+                    ? AppTheme.error
+                    : (parameter.flag == 'L' ? AppTheme.info : context.textPrimaryColor),
+              ),
+            ),
+          ),
+          Expanded(
+            flex: 2,
+            child: Text(
+              parameter.unit ?? '-',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 12, color: context.textSecondaryColor),
+            ),
+          ),
+          Expanded(
+            flex: 3,
+            child: Text(
+              range,
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 12, color: context.textSecondaryColor),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Converts saved-test parameters to key markers for the text export.
+List<HealthKeyMarker> _markersFromDetail(LabTestDetail? detail) {
+  if (detail == null) return const [];
+  return [
+    for (final category in detail.categories)
+      for (final parameter in category.parameters)
+        HealthKeyMarker(
+          name: parameter.name,
+          value: parameter.value,
+          unit: parameter.unit,
+          refMin: parameter.refMin,
+          refMax: parameter.refMax,
+          status: parameter.flag == 'H' || parameter.flag == 'L' ? 'orange' : 'green',
+        ),
+  ];
 }
 
 /// Table with the important (key) parameters.
