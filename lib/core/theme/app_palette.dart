@@ -114,8 +114,11 @@ class AppPalette {
   static const AppPalette vital = AppPalette(
     id: AppThemeId.vital,
     brightness: Brightness.light,
-    primary: Color(0xFF38A169),
-    onPrimary: Color(0xFFFFFFFF),
+    // primary: Color(0xFF38A169),
+    primary: Color(0xFF00E676),
+
+    //onPrimary: Color(0xFFFFFFFF),
+    onPrimary: Color(0xFF052E1A),
     secondary: Color(0xFF805AD5),
     onSecondary: Color(0xFFFFFFFF),
     accent: Color(0xFFF6E05E),
@@ -126,7 +129,7 @@ class AppPalette {
     textPrimary: Color(0xFF1A202C),
     textSecondary: Color(0xFF4A5568),
     textTertiary: Color(0xFF718096),
-    divider: Color(0xFFE2E8F0),
+    divider: Color.fromARGB(255, 154, 156, 158),
   );
 
   /// Healing Blue & Dynamic Orange.
