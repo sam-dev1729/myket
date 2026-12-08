@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:myket/features/lab_test/data/file_repository.dart';
-import 'package:myket/features/lab_test/data/pending_upload_store.dart';
+import 'package:medic_metaverse/features/lab_test/data/file_repository.dart';
+import 'package:medic_metaverse/features/lab_test/data/pending_upload_store.dart';
 
 void main() {
   late Directory tempDir;

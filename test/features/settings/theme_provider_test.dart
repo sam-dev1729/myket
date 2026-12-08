@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:myket/core/constants/app_constants.dart';
-import 'package:myket/core/theme/app_palette.dart';
-import 'package:myket/core/theme/app_theme.dart';
-import 'package:myket/features/settings/presentation/providers/theme_provider.dart';
+import 'package:medic_metaverse/core/constants/app_constants.dart';
+import 'package:medic_metaverse/core/theme/app_palette.dart';
+import 'package:medic_metaverse/core/theme/app_theme.dart';
+import 'package:medic_metaverse/features/settings/presentation/providers/theme_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

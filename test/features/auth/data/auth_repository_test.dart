@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:myket/core/network/api_exception.dart';
-import 'package:myket/core/network/api_response.dart';
-import 'package:myket/features/auth/data/auth_api.dart';
-import 'package:myket/features/auth/data/auth_repository.dart';
-import 'package:myket/features/auth/data/models/auth_models.dart';
+import 'package:medic_metaverse/core/network/api_exception.dart';
+import 'package:medic_metaverse/core/network/api_response.dart';
+import 'package:medic_metaverse/features/auth/data/auth_api.dart';
+import 'package:medic_metaverse/features/auth/data/auth_repository.dart';
+import 'package:medic_metaverse/features/auth/data/models/auth_models.dart';
 import 'package:mocktail/mocktail.dart';
 
 /// Mock of [AuthApi] used to test the repository in isolation.

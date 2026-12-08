@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:myket/core/utils/optional.dart';
-import 'package:myket/features/lab_test/data/lab_test_repository.dart';
-import 'package:myket/features/lab_test/data/models/lab_test_models.dart';
-import 'package:myket/features/lab_test/presentation/edit_lab_test_controller.dart';
+import 'package:medic_metaverse/core/utils/optional.dart';
+import 'package:medic_metaverse/features/lab_test/data/lab_test_repository.dart';
+import 'package:medic_metaverse/features/lab_test/data/models/lab_test_models.dart';
+import 'package:medic_metaverse/features/lab_test/presentation/edit_lab_test_controller.dart';
 
 
 import '../../../helpers/test_channel_mocks.dart';

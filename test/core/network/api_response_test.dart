@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:myket/core/constants/app_constants.dart';
-import 'package:myket/core/network/api_exception.dart';
-import 'package:myket/core/network/api_response.dart';
+import 'package:medic_metaverse/core/constants/app_constants.dart';
+import 'package:medic_metaverse/core/network/api_exception.dart';
+import 'package:medic_metaverse/core/network/api_response.dart';
 
 /// Unit tests for the backend envelope parser [ApiResponse].
 void main() {

@@ -3,9 +3,9 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:myket/core/network/api_exception.dart';
-import 'package:myket/features/financial/data/financial_api.dart';
-import 'package:myket/features/financial/data/financial_repository.dart';
+import 'package:medic_metaverse/core/network/api_exception.dart';
+import 'package:medic_metaverse/features/financial/data/financial_api.dart';
+import 'package:medic_metaverse/features/financial/data/financial_repository.dart';
 
 void main() {
   setUpAll(() => TestWidgetsFlutterBinding.ensureInitialized());

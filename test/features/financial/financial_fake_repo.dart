@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
-import 'package:myket/features/financial/data/financial_api.dart';
-import 'package:myket/features/financial/data/financial_repository.dart';
-import 'package:myket/features/financial/data/models/common_models.dart';
-import 'package:myket/features/financial/data/models/package_models.dart';
-import 'package:myket/features/financial/data/models/wallet_models.dart';
+import 'package:medic_metaverse/features/financial/data/financial_api.dart';
+import 'package:medic_metaverse/features/financial/data/financial_repository.dart';
+import 'package:medic_metaverse/features/financial/data/models/common_models.dart';
+import 'package:medic_metaverse/features/financial/data/models/package_models.dart';
+import 'package:medic_metaverse/features/financial/data/models/wallet_models.dart';
 
 /// Hand-rolled fake of [FinancialRepository] used by controller tests.
 ///

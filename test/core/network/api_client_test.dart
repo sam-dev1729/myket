@@ -3,10 +3,10 @@ import 'dart:typed_data';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:myket/core/constants/app_constants.dart';
-import 'package:myket/core/network/api_exception.dart';
-import 'package:myket/core/network/api_client.dart';
-import 'package:myket/core/storage/token_storage.dart';
+import 'package:medic_metaverse/core/constants/app_constants.dart';
+import 'package:medic_metaverse/core/network/api_exception.dart';
+import 'package:medic_metaverse/core/network/api_client.dart';
+import 'package:medic_metaverse/core/storage/token_storage.dart';
 import 'package:mocktail/mocktail.dart';
 
 /// Mock of [TokenStorage] so the interceptor can be exercised without

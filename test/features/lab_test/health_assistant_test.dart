@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:myket/features/lab_test/data/models/lab_test_models.dart';
-import 'package:myket/features/lab_test/presentation/utils/health_assistant.dart';
-import 'package:myket/l10n/app_localizations_fa.dart';
+import 'package:medic_metaverse/features/lab_test/data/models/lab_test_models.dart';
+import 'package:medic_metaverse/features/lab_test/presentation/utils/health_assistant.dart';
+import 'package:medic_metaverse/l10n/app_localizations_fa.dart';
 
 void main() {
   final l10n = AppLocalizationsFa();

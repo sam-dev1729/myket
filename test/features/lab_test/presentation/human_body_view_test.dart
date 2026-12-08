@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:myket/core/theme/app_theme.dart';
-import 'package:myket/features/lab_test/presentation/widgets/human_body_view.dart';
-import 'package:myket/l10n/app_localizations_fa.dart';
+import 'package:medic_metaverse/core/theme/app_theme.dart';
+import 'package:medic_metaverse/features/lab_test/presentation/widgets/human_body_view.dart';
+import 'package:medic_metaverse/l10n/app_localizations_fa.dart';
 
 void main() {
   final l10n = AppLocalizationsFa();

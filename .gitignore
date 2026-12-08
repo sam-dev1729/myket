@@ -63,3 +63,6 @@ app.*.map.json
 09_RULES.md
 
 
+
+# Android build output
+/android/build/

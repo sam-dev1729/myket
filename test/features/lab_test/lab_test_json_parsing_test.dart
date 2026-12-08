@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:myket/features/lab_test/data/models/lab_test_models.dart';
+import 'package:medic_metaverse/features/lab_test/data/models/lab_test_models.dart';
 
 void main() {
   test('parses numeric AI extraction refs and sort orders', () {

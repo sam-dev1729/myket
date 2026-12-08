@@ -3,7 +3,7 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:myket/features/blog/data/wordpress_repository.dart';
+import 'package:medic_metaverse/features/blog/data/wordpress_repository.dart';
 
 void main() {
   // ─────────────────────────────────────────────────────────────

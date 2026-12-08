@@ -4,10 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:myket/features/blog/data/wordpress_models.dart';
-import 'package:myket/features/blog/data/wordpress_repository.dart';
-import 'package:myket/features/blog/presentation/blog_list_screen.dart';
-import 'package:myket/l10n/app_localizations.dart';
+import 'package:medic_metaverse/features/blog/data/wordpress_models.dart';
+import 'package:medic_metaverse/features/blog/data/wordpress_repository.dart';
+import 'package:medic_metaverse/features/blog/presentation/blog_list_screen.dart';
+import 'package:medic_metaverse/l10n/app_localizations.dart';
 
 import '../../helpers/test_channel_mocks.dart';
 import 'wordpress_fake_repo.dart';

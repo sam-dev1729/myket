@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:myket/features/financial/data/models/common_models.dart';
-import 'package:myket/features/notifications/data/models/notification_models.dart';
-import 'package:myket/features/notifications/data/notifications_repository.dart';
-import 'package:myket/features/notifications/presentation/notifications_controller.dart';
+import 'package:medic_metaverse/features/financial/data/models/common_models.dart';
+import 'package:medic_metaverse/features/notifications/data/models/notification_models.dart';
+import 'package:medic_metaverse/features/notifications/data/notifications_repository.dart';
+import 'package:medic_metaverse/features/notifications/presentation/notifications_controller.dart';
 
 import '../../helpers/test_channel_mocks.dart';
 import 'notifications_fake_repo.dart';

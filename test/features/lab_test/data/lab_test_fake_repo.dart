@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
-import 'package:myket/features/lab_test/data/lab_test_api.dart';
-import 'package:myket/features/lab_test/data/lab_test_repository.dart';
-import 'package:myket/features/lab_test/data/models/lab_test_models.dart';
+import 'package:medic_metaverse/features/lab_test/data/lab_test_api.dart';
+import 'package:medic_metaverse/features/lab_test/data/lab_test_repository.dart';
+import 'package:medic_metaverse/features/lab_test/data/models/lab_test_models.dart';
 
 
 /// Hand-rolled fake of [LabTestRepository] used by lab-test controller tests.

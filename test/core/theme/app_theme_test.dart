@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:myket/core/theme/app_colors.dart';
-import 'package:myket/core/theme/app_palette.dart';
-import 'package:myket/core/theme/app_theme.dart';
+import 'package:medic_metaverse/core/theme/app_colors.dart';
+import 'package:medic_metaverse/core/theme/app_palette.dart';
+import 'package:medic_metaverse/core/theme/app_theme.dart';
 
 void main() {
   group('AppPalette', () {

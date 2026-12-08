@@ -2,11 +2,11 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:myket/core/network/api_exception.dart';
-import 'package:myket/core/network/api_response.dart';
-import 'package:myket/features/lab_test/data/file_api.dart';
-import 'package:myket/features/lab_test/data/file_repository.dart';
-import 'package:myket/features/lab_test/data/models/file_models.dart';
+import 'package:medic_metaverse/core/network/api_exception.dart';
+import 'package:medic_metaverse/core/network/api_response.dart';
+import 'package:medic_metaverse/features/lab_test/data/file_api.dart';
+import 'package:medic_metaverse/features/lab_test/data/file_repository.dart';
+import 'package:medic_metaverse/features/lab_test/data/models/file_models.dart';
 
 void main() {
   late Directory tempDir;

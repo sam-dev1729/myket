@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:myket/core/theme/app_palette.dart';
-import 'package:myket/core/theme/app_theme.dart';
-import 'package:myket/features/settings/presentation/providers/theme_provider.dart';
-import 'package:myket/features/settings/presentation/widgets/theme_picker_sheet.dart';
-import 'package:myket/l10n/app_localizations.dart';
+import 'package:medic_metaverse/core/theme/app_palette.dart';
+import 'package:medic_metaverse/core/theme/app_theme.dart';
+import 'package:medic_metaverse/features/settings/presentation/providers/theme_provider.dart';
+import 'package:medic_metaverse/features/settings/presentation/widgets/theme_picker_sheet.dart';
+import 'package:medic_metaverse/l10n/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

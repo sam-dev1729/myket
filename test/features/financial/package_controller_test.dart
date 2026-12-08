@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:myket/features/financial/data/financial_repository.dart';
-import 'package:myket/features/financial/data/models/package_models.dart';
-import 'package:myket/features/financial/presentation/package_controller.dart';
+import 'package:medic_metaverse/features/financial/data/financial_repository.dart';
+import 'package:medic_metaverse/features/financial/data/models/package_models.dart';
+import 'package:medic_metaverse/features/financial/presentation/package_controller.dart';
 
 import '../../helpers/test_channel_mocks.dart';
 import 'financial_fake_repo.dart';

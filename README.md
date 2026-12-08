@@ -1,17 +1,44 @@
-# myket
+# Medic Metaverse
 
-A new Flutter project.
+Flutter app for uploading and analysing lab tests and keeping a personal health record.
 
-## Getting Started
+- **Android application ID:** `com.medicmetaverse.app`
+- **Dart package:** `medic_metaverse`
 
-This project is a starting point for a Flutter application.
+## Branches
 
-A few resources to get you started if this is your first Flutter project:
+| Branch | Purpose |
+|---|---|
+| `production` | Released code only. Updated by pull request from `stage`; every release is tagged (`v1.0.0`, …). |
+| `stage` | Day-to-day integration and testing. Default branch. |
+| `feature/*`, `fix/*` | One piece of work each; merged into `stage` by pull request. |
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Running
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```bash
+flutter pub get
+dart run build_runner build --delete-conflicting-outputs
+
+# Against the real API
+flutter run
+
+# Against the built-in mock API
+flutter run --dart-define=USE_MOCKS=true
+```
+
+## Release build
+
+Release signing reads `android/key.properties` (not committed):
+
+```properties
+storePassword=...
+keyPassword=...
+keyAlias=...
+storeFile=C:\\path\\to\\upload-key.jks
+```
+
+```bash
+flutter build apk --release
+```
+
+Without `key.properties` the release build falls back to the debug key and prints a warning. Never publish such a build.

@@ -1,6 +1,6 @@
-name: myket
+name: medic_metaverse
 
-description: "A new Flutter project."
+description: "Medic Metaverse - lab test analysis and personal health record app."
 publish_to: "none"
 
 version: 1.0.0+1

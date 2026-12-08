@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:myket/features/lab_test/data/models/lab_test_models.dart';
-import 'package:myket/features/lab_test/presentation/lab_test_draft.dart';
+import 'package:medic_metaverse/features/lab_test/data/models/lab_test_models.dart';
+import 'package:medic_metaverse/features/lab_test/presentation/lab_test_draft.dart';
 
 void main() {
   test('converts extracted data to a draft and back without losing values', () {

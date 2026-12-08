@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:myket/core/theme/app_palette.dart';
-import 'package:myket/core/theme/app_theme.dart';
-import 'package:myket/features/lab_test/data/lab_test_repository.dart';
-import 'package:myket/features/lab_test/data/models/lab_test_models.dart';
-import 'package:myket/features/lab_test/presentation/ai_assistant_screen.dart';
-import 'package:myket/features/lab_test/presentation/compare_result_screen.dart';
-import 'package:myket/features/lab_test/presentation/health_overview_provider.dart';
-import 'package:myket/features/lab_test/presentation/health_report_screen.dart';
-import 'package:myket/features/lab_test/presentation/lab_test_list_controller.dart';
-import 'package:myket/l10n/app_localizations.dart';
+import 'package:medic_metaverse/core/theme/app_palette.dart';
+import 'package:medic_metaverse/core/theme/app_theme.dart';
+import 'package:medic_metaverse/features/lab_test/data/lab_test_repository.dart';
+import 'package:medic_metaverse/features/lab_test/data/models/lab_test_models.dart';
+import 'package:medic_metaverse/features/lab_test/presentation/ai_assistant_screen.dart';
+import 'package:medic_metaverse/features/lab_test/presentation/compare_result_screen.dart';
+import 'package:medic_metaverse/features/lab_test/presentation/health_overview_provider.dart';
+import 'package:medic_metaverse/features/lab_test/presentation/health_report_screen.dart';
+import 'package:medic_metaverse/features/lab_test/presentation/lab_test_list_controller.dart';
+import 'package:medic_metaverse/l10n/app_localizations.dart';
 
 /// Empty lab-test list so the report screen doesn't hit the network in tests.
 class _EmptyLabTestListController extends LabTestListController {

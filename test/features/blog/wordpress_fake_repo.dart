@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:myket/features/blog/data/wordpress_models.dart';
-import 'package:myket/features/blog/data/wordpress_repository.dart';
+import 'package:medic_metaverse/features/blog/data/wordpress_models.dart';
+import 'package:medic_metaverse/features/blog/data/wordpress_repository.dart';
 
 /// Hand-rolled fake of [WordPressRepository].
 ///

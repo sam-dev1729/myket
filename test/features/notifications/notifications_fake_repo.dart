@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
-import 'package:myket/features/notifications/data/models/notification_models.dart';
-import 'package:myket/features/notifications/data/notifications_api.dart';
-import 'package:myket/features/notifications/data/notifications_repository.dart';
+import 'package:medic_metaverse/features/notifications/data/models/notification_models.dart';
+import 'package:medic_metaverse/features/notifications/data/notifications_api.dart';
+import 'package:medic_metaverse/features/notifications/data/notifications_repository.dart';
 
 /// Hand-rolled fake of [NotificationsRepository].
 class FakeNotificationsRepository extends NotificationsRepository {

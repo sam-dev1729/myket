@@ -1,13 +1,13 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:myket/core/constants/app_constants.dart';
-import 'package:myket/core/network/api_exception.dart';
-import 'package:myket/core/services/google_auth_service.dart';
-import 'package:myket/core/storage/token_storage.dart';
-import 'package:myket/features/auth/data/auth_repository.dart';
-import 'package:myket/features/auth/data/models/auth_models.dart';
-import 'package:myket/features/auth/presentation/auth_controller.dart';
+import 'package:medic_metaverse/core/constants/app_constants.dart';
+import 'package:medic_metaverse/core/network/api_exception.dart';
+import 'package:medic_metaverse/core/services/google_auth_service.dart';
+import 'package:medic_metaverse/core/storage/token_storage.dart';
+import 'package:medic_metaverse/features/auth/data/auth_repository.dart';
+import 'package:medic_metaverse/features/auth/data/models/auth_models.dart';
+import 'package:medic_metaverse/features/auth/presentation/auth_controller.dart';
 import 'package:mocktail/mocktail.dart';
 
 /// Mock of [AuthRepository] used to isolate the controller from networking.

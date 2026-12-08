@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
-import 'package:myket/features/profile/data/models/user_profile.dart';
-import 'package:myket/features/profile/data/profile_api.dart';
-import 'package:myket/features/profile/data/profile_repository.dart';
+import 'package:medic_metaverse/features/profile/data/models/user_profile.dart';
+import 'package:medic_metaverse/features/profile/data/profile_api.dart';
+import 'package:medic_metaverse/features/profile/data/profile_repository.dart';
 
 /// Hand-rolled fake of [ProfileRepository] used by profile controller tests.
 ///

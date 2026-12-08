@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:myket/main.dart';
+import 'package:medic_metaverse/main.dart';
 
 import 'helpers/test_channel_mocks.dart';
 
