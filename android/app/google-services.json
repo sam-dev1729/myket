@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "755848168140",
-    "project_id": "myket-c143a",
-    "storage_bucket": "myket-c143a.firebasestorage.app"
+    "project_number": "706186333329",
+    "project_id": "medic-metaverse-e3da1",
+    "storage_bucket": "medic-metaverse-e3da1.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:755848168140:android:26706b347dedf9e0aff869",
+        "mobilesdk_app_id": "1:706186333329:android:1f12304cd237e81dce0330",
         "android_client_info": {
-          "package_name": "com.example.myket"
+          "package_name": "com.medicmetaverse.app"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyDUlZo-oHHHBWrXR8v_Q10R4iofQVpD1go"
+          "current_key": "AIzaSyCzcnEVTVI80NYahYvCBxn2yXWbeQb5Rqw"
         }
       ],
       "services": {
